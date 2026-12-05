@@ -12,7 +12,8 @@ const cues = [
 ];
 const el = id => document.getElementById(id);
 const params = new URLSearchParams(location.hash.slice(1));
-const scheduled = Number(params.get('start'));
+const timestamp = Number(params.get('start'));
+const scheduled = Number.isFinite(timestamp) && timestamp > 0 ? timestamp : null;
 const sharedText = params.get('tekst') || '';
 let start = scheduled || null;
 const timed = sharedText.split(/\r?\n/).flatMap(row => {
@@ -41,7 +42,6 @@ function tick() {
   if (timed.length) el('line').textContent = timed.filter(item => item[0] <= seconds).at(-1)?.[1] || '';
 }
 el('start').hidden = Boolean(scheduled);
-el('host').hidden = Boolean(scheduled);
 el('start').onclick = () => {
   start = Date.now();
   el('start').hidden = true;
@@ -53,26 +53,6 @@ el('reset').onclick = () => {
   el('start').hidden = false;
   el('reset').hidden = true;
   tick();
-};
-el('generate').onclick = async () => {
-  const timestamp = new Date(el('time').value).getTime();
-  if (!(timestamp > Date.now())) {
-    el('message').textContent = 'Velg et tidspunkt frem i tid.';
-    return;
-  }
-  const url = new URL(location.href);
-  const data = new URLSearchParams({start: String(timestamp)});
-  if (el('lyrics').value.trim()) data.set('tekst', el('lyrics').value.trim());
-  url.hash = data.toString();
-  el('url').value = url.href;
-  el('url').hidden = false;
-  try {
-    await navigator.clipboard.writeText(url.href);
-    el('message').textContent = 'Deltakerlenken er kopiert.';
-  } catch {
-    el('url').select();
-    el('message').textContent = 'Kopier deltakerlenken fra feltet.';
-  }
 };
 tick();
 setInterval(tick, 250);

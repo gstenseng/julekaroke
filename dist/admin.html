@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="nb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrangør · Julekaraoke</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<nav aria-label="Sider"><a href="./">Deltaker</a><a href="admin.html" aria-current="page">Arrangør</a></nav>
+<header><h1>Arrangør</h1><p>Julekaraoke · All I Want for Christmas Is You</p></header>
+<section aria-labelledby="share">
+<h2 id="share">Lag en deltakerlenke</h2>
+<form id="host">
+<p>Velg starttidspunkt og del lenken på forhånd. Start sangen i Spotify på det valgte klokkeslettet. Mobilene bytter påstander automatisk.</p>
+<label for="time">Starttid, lokal tid</label><br><input id="time" type="datetime-local" step="1" required>
+<p><label for="lyrics">Sangtekst dere har tillatelse til å dele (valgfritt)</label></p>
+<textarea id="lyrics" rows="5" placeholder="Lim inn tekst eller tidskodet LRC"></textarea>
+<button id="generate">Lag lenke</button>
+<p id="message" role="status"></p><input id="url" aria-label="Deltakerlenke" readonly hidden>
+</form>
+</section>
+</main>
+<script src="admin.js"></script>
+</html>
