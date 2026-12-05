@@ -17,12 +17,13 @@
   <button type="button" id="add-topic" disabled>Legg til påstand</button>
   <button type="button" id="restore-topics" hidden>Hent lokalt utkast</button>
 </div>
-<details id="publish-settings">
-  <summary>Publiser på GitHub</summary>
-  <p>Bruk en <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained GitHub-token</a> med <strong>Contents: Read and write</strong> på kun <strong>gstenseng/julekaroke</strong>. Tokenet tømmes når du trykker på publiseringsknappen.</p>
-  <p><label for="github-token">GitHub-token</label><br><input id="github-token" type="password" autocomplete="off" spellcheck="false"></p>
-  <button type="button" id="publish-topics" disabled>Publiser påstandene</button>
-</details>
+<section aria-labelledby="publish-heading">
+  <h3 id="publish-heading">Publiser på GitHub</h3>
+  <p>Kopier oppsettet, åpne GitHub i nettleseren og logg inn. Velg <strong>Run workflow</strong>, lim inn oppsettet i feltet <strong>Karaokeoppsett</strong> og start jobben.</p>
+  <button type="button" id="publish-topics" disabled>Kopier oppsett</button>
+  <a href="https://github.com/gstenseng/julekaroke/actions/workflows/pages.yml" target="_blank" rel="noopener noreferrer">Åpne publisering på GitHub</a>
+  <textarea id="publish-payload" aria-label="Karaokeoppsett til GitHub" rows="3" readonly hidden></textarea>
+</section>
 <p id="topic-message" role="status"></p>
 </section>
 <section aria-labelledby="share">
@@ -49,5 +50,5 @@
 </template>
 </main>
 <script src="topics.js?v=shared-1"></script>
-<script src="admin.js?v=shared-1"></script>
+<script src="admin.js?v=github-login-1"></script>
 </html>

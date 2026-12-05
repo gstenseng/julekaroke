@@ -25,6 +25,7 @@ function addTopic(entry = {}) {
 }
 
 function invalidateLink() {
+  el('publish-payload').hidden = true;
   el('url').hidden = true;
   el('url').value = '';
   el('message').textContent = '';
@@ -57,6 +58,7 @@ try {
   if (savedPlan) {
     restoreButton.hidden = false;
     restoreButton.onclick = () => {
+      invalidateLink();
       plan.replaceChildren();
       readTopics(savedPlan).forEach(addTopic);
       restoreButton.hidden = true;
@@ -67,69 +69,27 @@ try {
   // Browser storage is only needed to import an old draft.
 }
 
-el('host').addEventListener('input', event => {
-  if (event.target.id !== 'github-token') invalidateLink();
-});
+el('host').addEventListener('input', invalidateLink);
 el('add-topic').onclick = () => {
   addTopic().querySelector('[name="topic-text"]').focus();
 };
 
-const contentsUrl = 'https://api.github.com/repos/gstenseng/julekaroke/contents/dist/published-topics.json';
-
-async function githubRequest(url, token, options = {}) {
-  const response = await fetch(url, {
-    ...options,
-    cache: 'no-store',
-    redirect: 'error',
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: 'Bearer ' + token,
-      'Content-Type': 'application/json'
-    }
-  });
-  if (!response.ok) {
-    if (response.status === 409) throw new Error('Oppsettet ble endret på GitHub. Last siden på nytt før du prøver igjen.');
-    if ([401, 403, 404].includes(response.status)) {
-      throw new Error('Sjekk at GitHub-tokenet har Contents: Read and write for gstenseng/julekaroke.');
-    }
-    throw new Error('GitHub svarte med feil ' + response.status + '. Prøv igjen.');
-  }
-  return response.json();
-}
-
 publishButton.onclick = async () => {
-  const tokenInput = el('github-token');
-  const token = tokenInput.value.trim();
-  tokenInput.value = '';
-  publishButton.disabled = true;
+  const field = el('publish-payload');
+  field.hidden = true;
   try {
-    const entries = getPlan();
-    if (!token.startsWith('github_pat_')) throw new Error('Oppgi en fine-grained GitHub-token for å publisere.');
-    message.textContent = 'Lagrer på GitHub …';
-    const remote = await githubRequest(contentsUrl + '?ref=main', token);
-    const bytes = Uint8Array.from(atob(remote.content), char => char.charCodeAt(0));
-    const remotePlan = validateTopics(JSON.parse(new TextDecoder().decode(bytes)));
-    const edited = JSON.stringify(entries);
-    if (JSON.stringify(remotePlan) === edited) {
-      publishedPlan = entries;
-      message.textContent = 'Dette oppsettet ligger allerede på GitHub.';
-      return;
+    field.value = JSON.stringify({ base: publishedPlan, entries: getPlan() });
+    try {
+      await navigator.clipboard.writeText(field.value);
+      message.textContent = 'Oppsettet er kopiert. Åpne GitHub og lim det inn i Karaokeoppsett.';
+    } catch {
+      field.hidden = false;
+      field.focus();
+      field.select();
+      message.textContent = 'Kopier oppsettet fra feltet og lim det inn på GitHub.';
     }
-    if (JSON.stringify(remotePlan) !== JSON.stringify(publishedPlan)) {
-      throw new Error('Oppsettet på GitHub er nyere enn skjemaet. Last siden på nytt etter at publiseringen er ferdig.');
-    }
-    const json = JSON.stringify(entries, null, 2) + '\n';
-    const content = btoa(Array.from(new TextEncoder().encode(json), byte => String.fromCharCode(byte)).join(''));
-    await githubRequest(contentsUrl, token, {
-      method: 'PUT',
-      body: JSON.stringify({ message: 'Oppdater julekaraoke-påstandene', content, sha: remote.sha, branch: 'main' })
-    });
-    publishedPlan = entries;
-    message.textContent = 'Lagret på GitHub. Oppsettet vises på alle enheter når GitHub Pages er ferdig med å publisere.';
   } catch (error) {
     message.textContent = error.message;
-  } finally {
-    publishButton.disabled = false;
   }
 };
 

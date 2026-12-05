@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      plan:
+        description: Karaokeoppsett fra arrangørsiden
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -15,13 +20,60 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  save-plan:
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.plan != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.save.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and save the karaoke plan
+        id: save
+        env:
+          KARAOKE_PLAN: ${{ inputs.plan }}
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const file = 'dist/published-topics.json';
+          const { base, entries } = JSON.parse(process.env.KARAOKE_PLAN);
+          const current = JSON.parse(fs.readFileSync(file, 'utf8'));
+          const source = fs.readFileSync('dist/topics.js', 'utf8');
+          const next = vm.runInNewContext(source + `
+            const baseline = JSON.stringify(validateTopics(base));
+            const published = JSON.stringify(validateTopics(current));
+            const next = validateTopics(entries);
+            if (baseline !== published && JSON.stringify(next) !== published) {
+              throw new Error('Oppsettet har endret seg. Last arrangørsiden på nytt før du publiserer.');
+            }
+            next;
+          `, { base, current, entries });
+          fs.writeFileSync(file, JSON.stringify(next, null, 2) + '\n');
+          NODE
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dist/published-topics.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Oppdater julekaraoke-påstandene"
+          fi
+          git push origin HEAD:main
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   deploy:
+    needs: save-plan
+    if: ${{ always() && github.ref == 'refs/heads/main' && (needs.save-plan.result == 'success' || needs.save-plan.result == 'skipped') }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.save-plan.outputs.commit || 'main' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
