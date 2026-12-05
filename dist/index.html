@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julekaraoke</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10231e;color:#fff5e3;font:1.05rem system-ui}main{max-width:44rem;margin:auto;padding:1.4rem 1rem 3rem}header{padding:.4rem .15rem 1rem}header p{margin:0;color:#eec78a}h1{font:700 clamp(2.6rem,9vw,4.5rem)/1 Georgia;margin:.3rem 0 .65rem}h2{margin:0 0 .55rem;font-size:1rem;color:#f7d295}section,details{margin-bottom:1rem;padding:1.15rem;border:1px solid #476052;border-radius:1rem;background:#192f27}#prompt{margin-bottom:1.5rem;padding-block:1.4rem;background:#833142;border-color:#a35b68}#claim{font:700 clamp(1.65rem,6vw,2.85rem)/1.14 Georgia;margin:0;text-wrap:balance}#line{white-space:pre-wrap;line-height:1.55;margin:.5rem 0}button,input,textarea{font:inherit}button{padding:.65rem .85rem;border:1px solid #eec78a;border-radius:.5rem;background:#eec78a;color:#10231e;font-weight:700;cursor:pointer}textarea,#url{width:100%;padding:.55rem;margin:.4rem 0 .6rem}#controls{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}a{color:#ffe0a4}summary{cursor:pointer;font-weight:700}li{padding:.35rem 0}#timer{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<header><h1>Julekaraoke</h1><p>All I Want for Christmas Is You · Mariah Carey</p></header>
+<section id="prompt" aria-live="polite"><h2 id="action">Klar?</h2><p id="claim">Gjør deg klar til å synge!</p></section>
+<section><h2>Sangtekst</h2><p id="line"></p><p id="fallback"><a href="https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn" target="_blank" rel="noopener">Åpne sangen i Spotify for sangteksten</a></p></section>
+<section id="controls"><button id="start">Start når sangen begynner</button><button id="reset" hidden>Til start</button><output id="timer">0:00</output></section>
+<details><summary>Alle påstandene</summary><ol id="list"></ol></details>
+<details id="host"><summary>Lag en deltakerlenke</summary>
+<p>Velg starttidspunkt og del lenken på forhånd. Start sangen i Spotify på det valgte klokkeslettet. Mobilene bytter påstander automatisk.</p>
+<label for="time">Starttid, lokal tid</label><br><input id="time" type="datetime-local" step="1">
+<p><label for="lyrics">Sangtekst dere har tillatelse til å dele (valgfritt)</label></p>
+<textarea id="lyrics" rows="5" placeholder="Lim inn tekst eller tidskodet LRC"></textarea>
+<button id="generate">Lag lenke</button>
+<p id="message" role="status"></p><input id="url" aria-label="Deltakerlenke" readonly hidden>
+</details>
+</main>
+<script src="app.js"></script>
