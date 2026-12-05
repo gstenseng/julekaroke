@@ -1,20 +1,20 @@
 [
   {
-    "showAt": 18,
-    "singAt": 24,
+    "showAt": 7,
+    "singAt": 8,
     "until": 31,
     "text": "Har hatt hockeysveis eller permanent."
   },
   {
-    "showAt": 33,
-    "singAt": 39,
-    "until": 47,
+    "showAt": 36,
+    "singAt": 40,
+    "until": 53,
     "text": "Har satt seg inn i feil bil."
   },
   {
     "showAt": 59,
     "singAt": 65,
-    "until": 73,
+    "until": 79,
     "text": "Har sendt en flørtete melding til feil person."
   },
   {
@@ -26,23 +26,23 @@
   {
     "showAt": 105,
     "singAt": 111,
-    "until": 119,
+    "until": 125,
     "text": "Møtt opp til et selskap på feil dag."
   },
   {
     "showAt": 130,
     "singAt": 136,
-    "until": 144,
+    "until": 149,
     "text": "Alle guttene synger med!"
   },
   {
     "showAt": 153,
     "singAt": 159,
-    "until": 167,
+    "until": 169,
     "text": "Alle jentene synger med!"
   },
   {
-    "showAt": 177,
+    "showAt": 172,
     "singAt": 183,
     "until": 191,
     "text": "Har begynt å snakke om søvnkvalitet i sosiale sammenhenger"
@@ -57,6 +57,6 @@
     "showAt": 222,
     "singAt": 228,
     "until": 235,
-    "text": "Nå synger alle med!"
+    "text": "ALLSANG!!!"
   }
 ]
