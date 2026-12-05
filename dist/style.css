@@ -5,5 +5,5 @@ nav a[aria-current="page"]{background:#eec78a;color:#10231e;text-decoration:none
 :focus-visible{outline:2px solid #fff5e3;outline-offset:3px}
 #time{max-width:100%;padding:.55rem;border-radius:.4rem;margin-top:.45rem}
 #message:empty{margin:0}
-.participant-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:clamp(.65rem,3vw,1.25rem)}
-.participant-photo{display:block;width:clamp(4rem,19vw,7rem);height:auto;border-radius:.65rem}
+.participant-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.5rem}
+.participant-photo{display:block;width:clamp(5.5rem,25vw,10rem);height:auto;border-radius:.65rem}
