@@ -10,13 +10,24 @@
 <section aria-labelledby="share">
 <h2 id="share">Lag en deltakerlenke</h2>
 <form id="host">
-<p>Velg starttidspunkt og del lenken på forhånd. Start sangen i Spotify på det valgte klokkeslettet. Mobilene bytter påstander automatisk.</p>
+<p>Velg starttidspunkt og del lenken på forhånd. Start sangen i Spotify på det valgte klokkeslettet.</p>
 <label for="time">Starttid, lokal tid</label><br><input id="time" type="datetime-local" step="1" required>
 <p><label for="lyrics">Sangtekst dere har tillatelse til å dele (valgfritt)</label></p>
 <textarea id="lyrics" rows="5" placeholder="Lim inn tekst eller tidskodet LRC"></textarea>
 <button id="generate">Lag lenke</button>
 <p id="message" role="status"></p><input id="url" aria-label="Deltakerlenke" readonly hidden>
 </form>
+</section>
+<section aria-labelledby="refreng">
+<h2 id="refreng">Spørsmål før refrengene</h2>
+<p>Tidene er omtrentlige og regnes fra starten av <a href="https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn">Spotify-sporet</a>. Les spørsmålet ved første tidskode. De som svarer ja, reiser seg og synger når refrenget kommer.</p>
+<ul>
+  <li><strong>0:33</strong> – Har du spolt en kassett med blyant? <small>Refreng ca. 0:39</small></li>
+  <li><strong>1:26</strong> – Har du sneket deg hjem fra fest for å se ferdig en serie? <small>Refreng ca. 1:32</small></li>
+  <li><strong>2:11</strong> – Har du sendt en flørtete melding til feil person? <small>Refreng ca. 2:17</small></li>
+  <li><strong>3:08</strong> – Har du brukt lesebrillene til å lete etter lesebrillene? <small>Refreng ca. 3:14</small></li>
+  <li><strong>3:22</strong> – Be hele rommet synge med i avslutningen. <small>Fra ca. 3:28</small></li>
+</ul>
 </section>
 </main>
 <script src="admin.js"></script>
