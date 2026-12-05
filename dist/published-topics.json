@@ -21,7 +21,7 @@
     "showAt": 82,
     "singAt": 88,
     "until": 96,
-    "text": "Alle som har låst seg ute i bare morgenkåpa."
+    "text": "Har tatt nattbussen hjem fra Oslo og sovnet"
   },
   {
     "showAt": 105,
@@ -54,9 +54,9 @@
     "text": "Har vært på visning bare for å se hvordan andre har det hjemme"
   },
   {
-    "showAt": 222,
+    "showAt": 216,
     "singAt": 228,
-    "until": 235,
+    "until": 255,
     "text": "ALLSANG!!!"
   }
 ]
