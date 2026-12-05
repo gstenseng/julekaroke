@@ -25,3 +25,10 @@ el('host').addEventListener('submit', async event => {
     el('message').textContent = 'Kopier deltakerlenken fra feltet.';
   }
 });
+
+const formatTime = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+for (const { showAt, singAt, text } of topics) {
+  const item = document.createElement('li');
+  item.textContent = formatTime(showAt) + ' – ' + text + ' Syng ca. ' + formatTime(singAt) + '.';
+  el('topic-plan').append(item);
+}
