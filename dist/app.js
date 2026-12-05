@@ -9,7 +9,9 @@ const topics = [
 const el = id => document.getElementById(id);
 const params = new URLSearchParams(location.hash.slice(1));
 const timestamp = Number(params.get('start'));
-const scheduled = Number.isFinite(timestamp) && timestamp > 0 ? timestamp : null;
+const songDuration = topics.at(-1)[1];
+const scheduled = Number.isFinite(timestamp) && timestamp > 0 &&
+  Date.now() - timestamp < songDuration * 1000 ? timestamp : null;
 const sharedText = params.get('tekst') || '';
 let start = scheduled || null;
 const timed = sharedText.split(/\r?\n/).flatMap(row => {
@@ -28,11 +30,12 @@ function tick() {
     Math.floor(count/60) + ':' + String(count%60).padStart(2,'0');
   if (el('timer').textContent !== clock) el('timer').textContent = clock;
   const activeTopic = topics.find(([from, to]) => seconds >= from && seconds < to);
-  const message = activeTopic?.[2] || (seconds >= 240 ? 'Takk for sangen!' : 'Spørsmålene vises før refrengene.');
+  const message = activeTopic?.[2] || (seconds >= songDuration ? 'Takk for sangen!' : 'Følg med her for instruksjoner');
   if (topic.textContent !== message) topic.textContent = message;
   if (timed.length) el('line').textContent = timed.filter(item => item[0] <= seconds).at(-1)?.[1] || '';
 }
 el('start').hidden = Boolean(scheduled);
+el('start-help').hidden = Boolean(scheduled);
 el('start').onclick = () => {
   start = Date.now();
   el('start').hidden = true;
