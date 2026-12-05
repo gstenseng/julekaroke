@@ -32,6 +32,16 @@ function validateTopics(entries) {
   return ordered;
 }
 
+async function loadPublishedTopics() {
+  try {
+    const response = await fetch('published-topics.json', { cache: 'no-store' });
+    if (response.ok) return validateTopics(await response.json());
+  } catch {
+    // A temporary connection issue must not stop karaoke.
+  }
+  return null;
+}
+
 function readTopics(value) {
   if (value) {
     try {

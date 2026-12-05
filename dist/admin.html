@@ -11,12 +11,18 @@
 <section aria-labelledby="refreng">
 <h2 id="refreng">Påstander og sangrunder</h2>
 <p>Tidene er omtrentlige og regnes fra starten av <a href="https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn">Spotify-sporet</a>. De påstanden passer for, reiser seg og synger ved tiden du setter i «Syng fra».</p>
-<p>Oppgi tidene i sekunder fra sangstart. Visningen avsluttes senest ved 235 sekunder. En ny deltakerlenke bruker påstandene som står i skjemaet.</p>
+<p>Oppgi tidene i sekunder fra sangstart. Visningen avsluttes senest ved 235 sekunder. Publiser endringene for å bruke dem på alle enheter. Eksisterende deltakerlenker henter også det publiserte oppsettet.</p>
 <div id="topic-plan"></div>
 <div class="topic-actions">
-  <button type="button" id="add-topic">Legg til påstand</button>
-  <button type="button" id="save-topics">Lagre på denne enheten</button>
+  <button type="button" id="add-topic" disabled>Legg til påstand</button>
+  <button type="button" id="restore-topics" hidden>Hent lokalt utkast</button>
 </div>
+<details id="publish-settings">
+  <summary>Publiser på GitHub</summary>
+  <p>Bruk en <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained GitHub-token</a> med <strong>Contents: Read and write</strong> på kun <strong>gstenseng/julekaroke</strong>. Tokenet tømmes når du trykker på publiseringsknappen.</p>
+  <p><label for="github-token">GitHub-token</label><br><input id="github-token" type="password" autocomplete="off" spellcheck="false"></p>
+  <button type="button" id="publish-topics" disabled>Publiser påstandene</button>
+</details>
 <p id="topic-message" role="status"></p>
 </section>
 <section aria-labelledby="share">
@@ -42,6 +48,6 @@
   </fieldset>
 </template>
 </main>
-<script src="topics.js?v=editor-1"></script>
-<script src="admin.js?v=editor-1"></script>
+<script src="topics.js?v=shared-1"></script>
+<script src="admin.js?v=shared-1"></script>
 </html>

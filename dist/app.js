@@ -1,7 +1,7 @@
 const el = id => document.getElementById(id);
 const params = new URLSearchParams(location.hash.slice(1));
 const timestamp = Number(params.get('start'));
-const activeTopics = readTopics(params.get('pastander'));
+let activeTopics = topics;
 const scheduled = Number.isFinite(timestamp) && timestamp > 0 &&
   Date.now() - timestamp < songDuration * 1000 ? timestamp : null;
 const sharedText = params.get('tekst') || '';
@@ -45,3 +45,10 @@ el('reset').onclick = () => {
 };
 tick();
 setInterval(tick, 250);
+loadPublishedTopics().then(entries => {
+  if (entries) {
+    activeTopics = entries;
+    el('first-topic-time').textContent = activeTopics[0].showAt;
+    tick();
+  }
+});
