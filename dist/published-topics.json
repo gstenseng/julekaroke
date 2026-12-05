@@ -3,19 +3,19 @@
     "showAt": 18,
     "singAt": 24,
     "until": 31,
-    "text": "Alle som har fått fartsbot på vei til ferie."
+    "text": "Har hatt hockeysveis eller permanent."
   },
   {
     "showAt": 33,
     "singAt": 39,
     "until": 47,
-    "text": "Alle som har vinket til feil bil og satt seg inn."
+    "text": "Har satt seg inn i feil bil."
   },
   {
     "showAt": 59,
     "singAt": 65,
     "until": 73,
-    "text": "Alle som har sendt en flørtete melding til feil person."
+    "text": "Har sendt en flørtete melding til feil person."
   },
   {
     "showAt": 82,
@@ -27,7 +27,7 @@
     "showAt": 105,
     "singAt": 111,
     "until": 119,
-    "text": "Alle som har møtt opp til et selskap på feil dag."
+    "text": "Møtt opp til et selskap på feil dag."
   },
   {
     "showAt": 130,
@@ -45,13 +45,13 @@
     "showAt": 177,
     "singAt": 183,
     "until": 191,
-    "text": "Alle som har prøvd å åpne feil hotellrom med nøkkelkortet."
+    "text": "Har begynt å snakke om søvnkvalitet i sosiale sammenhenger"
   },
   {
     "showAt": 201,
     "singAt": 207,
     "until": 215,
-    "text": "Alle som har glemt hvor de parkerte og lett i feil etasje."
+    "text": "Har vært på visning bare for å se hvordan andre har det hjemme"
   },
   {
     "showAt": 222,
