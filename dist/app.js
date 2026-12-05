@@ -13,6 +13,7 @@ const timed = sharedText.split(/\r?\n/).flatMap(row => {
 el('fallback').hidden = Boolean(sharedText);
 el('line').textContent = timed.length ? '' : sharedText;
 const topic = el('topic');
+const instructions = el('sing-instructions');
 
 function tick() {
   const seconds = start === null ? 0 : (Date.now() - start) / 1000;
@@ -22,7 +23,8 @@ function tick() {
     Math.floor(count/60) + ':' + String(count%60).padStart(2,'0');
   if (el('timer').textContent !== clock) el('timer').textContent = clock;
   const activeTopic = topics.find(({ showAt, until }) => seconds >= showAt && seconds < until);
-  const message = activeTopic?.text || (seconds >= songDuration ? 'Takk for sangen!' : 'Følg med her for instruksjoner');
+  instructions.hidden = Boolean(activeTopic);
+  const message = activeTopic?.text || (seconds >= songDuration ? 'Takk for sangen!' : 'Følg med her');
   if (topic.textContent !== message) topic.textContent = message;
   if (timed.length) el('line').textContent = timed.filter(item => item[0] <= seconds).at(-1)?.[1] || '';
 }
