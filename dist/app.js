@@ -1,3 +1,11 @@
+const topics = [
+  [33, 46, 'Har du spolt en kassett med blyant?'],
+  [86, 101, 'Har du sneket deg hjem fra fest for å se ferdig en serie?'],
+  [131, 146, 'Har du sendt en flørtete melding til feil person?'],
+  [188, 201, 'Har du brukt lesebrillene til å lete etter lesebrillene?'],
+  [202, 240, 'Nå kan alle synge med!']
+];
+
 const el = id => document.getElementById(id);
 const params = new URLSearchParams(location.hash.slice(1));
 const timestamp = Number(params.get('start'));
@@ -10,6 +18,8 @@ const timed = sharedText.split(/\r?\n/).flatMap(row => {
 }).sort((a,b) => a[0]-b[0]);
 el('fallback').hidden = Boolean(sharedText);
 el('line').textContent = timed.length ? '' : sharedText;
+const topic = el('topic');
+
 function tick() {
   const seconds = start === null ? 0 : (Date.now() - start) / 1000;
   const remaining = Math.ceil(-seconds);
@@ -17,6 +27,9 @@ function tick() {
   const clock = remaining > 0 ? 'Starter om ' + remaining + ' sek' :
     Math.floor(count/60) + ':' + String(count%60).padStart(2,'0');
   if (el('timer').textContent !== clock) el('timer').textContent = clock;
+  const activeTopic = topics.find(([from, to]) => seconds >= from && seconds < to);
+  const message = activeTopic?.[2] || (seconds >= 240 ? 'Takk for sangen!' : 'Spørsmålene vises før refrengene.');
+  if (topic.textContent !== message) topic.textContent = message;
   if (timed.length) el('line').textContent = timed.filter(item => item[0] <= seconds).at(-1)?.[1] || '';
 }
 el('start').hidden = Boolean(scheduled);
