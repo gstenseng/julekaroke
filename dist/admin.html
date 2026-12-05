@@ -3,27 +3,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arrangør · Julekaraoke</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=editor-1">
 <main>
 <nav aria-label="Sider"><a href="./">Deltaker</a><a href="admin.html" aria-current="page">Arrangør</a></nav>
 <header><h1>Arrangør</h1><p>Julekaraoke · All I Want for Christmas Is You</p></header>
+<form id="host">
+<section aria-labelledby="refreng">
+<h2 id="refreng">Påstander og sangrunder</h2>
+<p>Tidene er omtrentlige og regnes fra starten av <a href="https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn">Spotify-sporet</a>. De påstanden passer for, reiser seg og synger ved tiden du setter i «Syng fra».</p>
+<p>Oppgi tidene i sekunder fra sangstart. Visningen avsluttes senest ved 235 sekunder. En ny deltakerlenke bruker påstandene som står i skjemaet.</p>
+<div id="topic-plan"></div>
+<div class="topic-actions">
+  <button type="button" id="add-topic">Legg til påstand</button>
+  <button type="button" id="save-topics">Lagre på denne enheten</button>
+</div>
+<p id="topic-message" role="status"></p>
+</section>
 <section aria-labelledby="share">
 <h2 id="share">Lag en deltakerlenke</h2>
-<form id="host">
 <p>Velg starttidspunkt og del lenken på forhånd. Start sangen i Spotify på det valgte klokkeslettet.</p>
 <label for="time">Starttid, lokal tid</label><br><input id="time" type="datetime-local" step="1" required>
 <p><label for="lyrics">Sangtekst dere har tillatelse til å dele (valgfritt)</label></p>
 <textarea id="lyrics" rows="5" placeholder="Lim inn tekst eller tidskodet LRC"></textarea>
 <button id="generate">Lag lenke</button>
 <p id="message" role="status"></p><input id="url" aria-label="Deltakerlenke" readonly hidden>
+</section>
 </form>
-</section>
-<section aria-labelledby="refreng">
-<h2 id="refreng">Påstander og sangrunder</h2>
-<p>Tidene er omtrentlige og regnes fra starten av <a href="https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn">Spotify-sporet</a>. Les opp ved første tidskode. De påstanden passer for, reiser seg og synger ved den andre.</p>
-<ul id="topic-plan"></ul>
-</section>
+<template id="topic-template">
+  <fieldset class="topic-row">
+    <legend></legend>
+    <label>Påstand <input name="topic-text" type="text" maxlength="240"></label>
+    <div class="topic-times">
+      <label>Vis ved <input name="show-at" type="number" min="0" max="235" step="1"></label>
+      <label>Syng fra <input name="sing-at" type="number" min="0" max="235" step="1"></label>
+      <label>Skjul ved <input name="until" type="number" min="0" max="235" step="1"></label>
+    </div>
+    <button type="button" class="remove-topic">Fjern påstand</button>
+  </fieldset>
+</template>
 </main>
-<script src="topics.js?v=3"></script>
-<script src="admin.js?v=topics-2"></script>
+<script src="topics.js?v=editor-1"></script>
+<script src="admin.js?v=editor-1"></script>
 </html>

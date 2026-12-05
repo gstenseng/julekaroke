@@ -1,7 +1,7 @@
 const el = id => document.getElementById(id);
 const params = new URLSearchParams(location.hash.slice(1));
 const timestamp = Number(params.get('start'));
-const songDuration = topics.at(-1).until;
+const activeTopics = readTopics(params.get('pastander'));
 const scheduled = Number.isFinite(timestamp) && timestamp > 0 &&
   Date.now() - timestamp < songDuration * 1000 ? timestamp : null;
 const sharedText = params.get('tekst') || '';
@@ -14,6 +14,7 @@ el('fallback').hidden = Boolean(sharedText);
 el('line').textContent = timed.length ? '' : sharedText;
 const topic = el('topic');
 const instructions = el('sing-instructions');
+el('first-topic-time').textContent = activeTopics[0].showAt;
 
 function tick() {
   const seconds = start === null ? 0 : (Date.now() - start) / 1000;
@@ -22,7 +23,7 @@ function tick() {
   const clock = remaining > 0 ? 'Starter om ' + remaining + ' sek' :
     Math.floor(count/60) + ':' + String(count%60).padStart(2,'0');
   if (el('timer').textContent !== clock) el('timer').textContent = clock;
-  const activeTopic = topics.find(({ showAt, until }) => seconds >= showAt && seconds < until);
+  const activeTopic = activeTopics.find(({ showAt, until }) => seconds >= showAt && seconds < until);
   instructions.hidden = Boolean(activeTopic);
   const message = activeTopic?.text || (seconds >= songDuration ? 'Takk for sangen!' : 'Følg med her');
   if (topic.textContent !== message) topic.textContent = message;

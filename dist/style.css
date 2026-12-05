@@ -7,3 +7,9 @@ nav a[aria-current="page"]{background:#eec78a;color:#10231e;text-decoration:none
 #message:empty{margin:0}
 .participant-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.5rem}
 .participant-photo{display:block;width:clamp(5.5rem,25vw,10rem);height:auto;border-radius:.65rem}
+.topic-row{min-width:0;margin:0 0 .8rem;padding:.7rem;border:1px solid #476052;border-radius:.55rem}
+.topic-row label{display:block}
+.topic-row input{display:block;width:100%;padding:.4rem;margin:.25rem 0 .55rem}
+.topic-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.topic-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+#topic-message:empty{display:none}
